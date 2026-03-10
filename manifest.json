@@ -1,0 +1,22 @@
+{
+  "name": "Run Cake Run",
+  "short_name": "CakeRun",
+  "description": "Sharing economy meets social media blogging - Designed by Eva, 2019",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2d4a3e",
+  "theme_color": "#e8a84c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

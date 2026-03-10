@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bazelisk *)",
+      "Bash(python3 -m http.server *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(mkdir *)",
+      "Bash(chmod *)",
+      "Bash(git *)"
+    ],
+    "deny": []
+  },
+  "preferences": {
+    "autoCompact": true
+  }
+}

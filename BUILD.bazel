@@ -1,0 +1,42 @@
+load("@bazel_tools//tools/build_defs/pkg:pkg.bzl", "pkg_tar")
+
+# All web app source files
+filegroup(
+    name = "webapp_sources",
+    srcs = [
+        "index.html",
+        "manifest.json",
+        "sw.js",
+    ] + glob([
+        "css/**",
+        "js/**",
+        "images/**",
+    ]),
+)
+
+# Package the app as a tarball for deployment
+pkg_tar(
+    name = "install",
+    srcs = [":webapp_sources"],
+    strip_prefix = ".",
+    package_dir = "bakekake",
+)
+
+# Local dev server: bazelisk run //:serve
+sh_binary(
+    name = "serve",
+    srcs = ["serve.sh"],
+    data = [":webapp_sources"],
+)
+
+# Extract images from Eva's PDF: bazelisk run //:extract-images
+sh_binary(
+    name = "extract-images",
+    srcs = ["tools/extract-images.sh"],
+)
+
+# Deploy to GitHub Pages: bazelisk run //:deploy
+sh_binary(
+    name = "deploy",
+    srcs = ["tools/deploy-gh-pages.sh"],
+)

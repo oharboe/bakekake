@@ -1,0 +1,1205 @@
+/* Run Cake Run - Styled after Eva's hand-drawn wireframes (Nov 2019) */
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --teal-dark: #2d4a3e;
+  --golden: #e8a84c;
+  --pink-polka: #f5e0ec;
+  --pink-dot: #d472a8;
+  --pink-btn: #c94080;
+  --green-btn: #8ba844;
+  --blue-rain: #ccdaef;
+  --yellow-bright: #f5e642;
+  --purple-friends: #a83a78;
+  --red-shop: #d94040;
+  --blue-ok: #6aa4d4;
+  --yellow-ok: #e8d444;
+  --white: #fafafa;
+  --text-dark: #2a2a2a;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--teal-dark);
+  color: var(--text-dark);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#app {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== Screen Transitions ===== */
+.screen {
+  min-height: 100%;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.screen-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border: none;
+  border-radius: 25px;
+  padding: 14px 36px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,0.85);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 15px;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  text-align: center;
+  max-width: 90%;
+}
+
+.toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== LANDING SCREEN (page-03 style: dark teal + golden path) ===== */
+.landing-screen {
+  background: var(--teal-dark);
+  background-image: url('../images/page-03.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 74, 62, 0.55);
+  z-index: 0;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.title-run {
+  font-size: 24px;
+  color: var(--golden);
+  letter-spacing: 8px;
+  font-weight: 700;
+}
+
+.title-cake {
+  font-size: 64px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.landing-subtitle {
+  color: #aaa;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Cake mascot (CSS recreation of Eva's character) */
+.cake-mascot {
+  margin: 10px 0;
+}
+
+.mascot-body {
+  position: relative;
+  width: 60px;
+  margin: 0 auto;
+}
+
+.mascot-top-layer {
+  width: 50px;
+  height: 16px;
+  background: #e85050;
+  border-radius: 4px 4px 0 0;
+  margin: 0 auto;
+}
+
+.mascot-mid-layer {
+  width: 55px;
+  height: 16px;
+  background: var(--golden);
+  margin: 0 auto;
+}
+
+.mascot-bot-layer {
+  width: 60px;
+  height: 16px;
+  background: #5dad5d;
+  border-radius: 0 0 4px 4px;
+  margin: 0 auto;
+}
+
+.mascot-face {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mascot-eyes {
+  display: flex;
+  gap: 10px;
+}
+
+.mascot-eye {
+  width: 8px;
+  height: 8px;
+  background: var(--text-dark);
+  border-radius: 50%;
+}
+
+.mascot-legs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.mascot-leg {
+  width: 6px;
+  height: 18px;
+  background: var(--text-dark);
+  border-radius: 0 0 3px 3px;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.btn-login {
+  background: var(--green-btn);
+  color: white;
+}
+
+.btn-register {
+  background: var(--pink-btn);
+  color: white;
+}
+
+.btn-options-small {
+  background: var(--yellow-ok);
+  color: var(--text-dark);
+  padding: 8px 24px;
+  font-size: 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.landing-credit {
+  position: absolute;
+  bottom: 16px;
+  color: rgba(255,255,255,0.4);
+  font-size: 12px;
+  z-index: 1;
+}
+
+/* ===== LOGIN SCREEN (page-04 style: pink polka dots) ===== */
+.login-screen {
+  background: var(--pink-polka);
+  background-image: url('../images/page-04.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.login-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 224, 236, 0.7);
+  z-index: 0;
+}
+
+.login-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.login-content h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  text-decoration: underline;
+}
+
+.login-hint {
+  color: #666;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+.user-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.user-select-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border: 3px solid var(--pink-dot);
+  border-radius: 20px;
+  padding: 16px 28px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  font-family: inherit;
+}
+
+.user-select-btn:active {
+  transform: scale(0.96);
+  background: var(--pink-polka);
+}
+
+.user-avatar-big {
+  font-size: 36px;
+}
+
+.user-name-big {
+  font-weight: 600;
+}
+
+.btn-back {
+  background: rgba(0,0,0,0.1);
+  color: var(--text-dark);
+}
+
+/* ===== REGISTER SCREEN (page-05 style: blue rain) ===== */
+.register-screen {
+  background: var(--blue-rain);
+  background-image: url('../images/page-05.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.register-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(204, 218, 239, 0.65);
+  z-index: 0;
+}
+
+.register-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.register-content h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  text-decoration: underline;
+}
+
+.register-hint {
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.btn-social {
+  background: var(--green-btn);
+  color: white;
+  font-size: 20px;
+  padding: 16px;
+  border-radius: 30px;
+}
+
+.btn-facebook { background: #4267B2; }
+.btn-linkedin { background: #0077B5; }
+.btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.btn-viber { background: #7360f2; }
+
+/* ===== TAB BAR (from Eva's wireframe headers) ===== */
+.tab-bar {
+  display: flex;
+  background: white;
+  border-bottom: 2px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  padding: 14px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.tab-active {
+  border-bottom-color: var(--golden);
+  background: #fff8e7;
+}
+
+.tab:active {
+  background: #f0f0f0;
+}
+
+/* ===== PROFILE SCREEN (page-07 style: bright yellow) ===== */
+.profile-screen {
+  background: var(--yellow-bright);
+  background-image: url('../images/page-07.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.profile-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50px;
+  background: rgba(245, 230, 66, 0.6);
+  z-index: 0;
+}
+
+.profile-content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px;
+}
+
+.profile-card {
+  display: flex;
+  gap: 20px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.profile-avatar {
+  font-size: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.profile-field strong {
+  color: #555;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.btn-bake {
+  background: var(--pink-btn);
+  color: white;
+  flex: 1;
+  max-width: 150px;
+}
+
+.btn-cake {
+  background: var(--pink-btn);
+  color: white;
+  flex: 1;
+  max-width: 150px;
+}
+
+.btn-logout {
+  background: rgba(0,0,0,0.1);
+  color: #666;
+  display: block;
+  margin: 0 auto;
+  font-size: 14px;
+  padding: 10px 24px;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 25px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.search-bar-small {
+  padding: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.search-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  flex: 1;
+  font-family: inherit;
+  background: transparent;
+}
+
+/* ===== BAKE SCREEN (page-08 style: sprinkles/confetti) ===== */
+.bake-screen {
+  background: white;
+  background-image: url('../images/page-08.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.bake-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50px;
+  background: rgba(255,255,255,0.75);
+  z-index: 0;
+}
+
+.bake-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.bake-content h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.cake-list {
+  margin-bottom: 24px;
+}
+
+.cake-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  background: rgba(255,255,255,0.9);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.cake-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.cake-item-info strong {
+  font-size: 17px;
+}
+
+.cake-desc {
+  font-size: 13px;
+  color: #777;
+}
+
+.cake-offer-avatar {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.btn-profil-small {
+  background: var(--pink-btn);
+  color: white;
+  padding: 6px 14px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.btn-profil-small:active {
+  transform: scale(0.95);
+}
+
+.baking-tips {
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.baking-tips h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.tip-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.tip-item:last-child {
+  border-bottom: none;
+}
+
+.tip-avatar {
+  font-size: 24px;
+}
+
+.tip-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ===== CAKE SCREEN (page-09 style: orange triangles) ===== */
+.cake-screen {
+  background: white;
+  background-image: url('../images/page-09.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.cake-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50px;
+  background: rgba(255,255,255,0.75);
+  z-index: 0;
+}
+
+.cake-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.cake-content h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.cake-request-form {
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.cake-request-form h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--golden);
+}
+
+.btn-ok {
+  background: var(--pink-btn);
+  color: white;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== MESSAGE SCREEN (page-10 style) ===== */
+.message-screen {
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.btn-back-small {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.message-target {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  animation: none;
+}
+
+.message-theirs {
+  background: white;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.message-mine {
+  background: var(--golden);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message-new {
+  animation: messageIn 0.3s ease;
+}
+
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-time {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.6;
+}
+
+.message-input-area {
+  padding: 12px 16px;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.message-input-area textarea {
+  flex: 1;
+  border: 2px solid #ddd;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+}
+
+.message-input-area textarea:focus {
+  outline: none;
+  border-color: var(--golden);
+}
+
+.btn-send {
+  background: var(--red-shop);
+  color: white;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+/* ===== FRIENDS SCREEN (page-11 style: purple/magenta) ===== */
+.friends-screen {
+  background: var(--purple-friends);
+  background-image: url('../images/page-11.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.friends-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50px;
+  background: rgba(168, 58, 120, 0.55);
+  z-index: 0;
+}
+
+.friends-content {
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+}
+
+.friends-split {
+  display: flex;
+  gap: 8px;
+}
+
+.friends-column {
+  flex: 1;
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.friends-column h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.friends-divider {
+  width: 2px;
+  background: rgba(255,255,255,0.3);
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.btn-add-friend {
+  background: var(--green-btn);
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.friends-empty {
+  text-align: center;
+  color: #888;
+  padding: 20px 0;
+  font-size: 14px;
+}
+
+/* ===== MAP SCREEN (page-12 style: globe) ===== */
+.map-screen {
+  background: #e8e4dc;
+  background-image: url('../images/page-12.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.map-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50px;
+  background: rgba(232, 228, 220, 0.5);
+  z-index: 0;
+}
+
+.map-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.map-globe {
+  position: relative;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.globe {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a90a8, #3a7a98, #2d6a88);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3), inset 0 -4px 12px rgba(0,0,0,0.2);
+}
+
+.globe-land {
+  position: absolute;
+  background: #6aaa6a;
+  border-radius: 40%;
+}
+
+.globe-land-1 {
+  width: 80px;
+  height: 60px;
+  top: 40px;
+  left: 30px;
+  transform: rotate(-15deg);
+}
+
+.globe-land-2 {
+  width: 100px;
+  height: 70px;
+  top: 100px;
+  left: 100px;
+  transform: rotate(10deg);
+}
+
+.globe-land-3 {
+  width: 50px;
+  height: 40px;
+  top: 60px;
+  left: 160px;
+  transform: rotate(-5deg);
+}
+
+.map-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.map-pin {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.map-pin:active {
+  transform: scale(1.2);
+}
+
+.pin-avatar {
+  font-size: 28px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.pin-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  background: rgba(0,0,0,0.6);
+  padding: 2px 8px;
+  border-radius: 8px;
+  margin-top: 2px;
+}
+
+/* ===== BUY EXTRA / SHOP (page-13 style: red shopping bags) ===== */
+.shop-screen {
+  background: white;
+  background-image: url('../images/page-13.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.shop-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50px;
+  background: rgba(255,255,255,0.8);
+  z-index: 0;
+}
+
+.shop-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.shop-list {
+  margin-bottom: 24px;
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.shop-item-icon {
+  font-size: 24px;
+}
+
+.shop-item-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.shop-item-price {
+  color: #888;
+  font-size: 14px;
+}
+
+.btn-buy {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.shop-more {
+  text-align: center;
+  padding: 14px;
+  color: #888;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.shop-advertise {
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.shop-advertise h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* ===== OPTIONS SCREEN (page-14 style: cupcake) ===== */
+.options-screen {
+  background: white;
+  background-image: url('../images/page-14.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.options-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  z-index: 0;
+}
+
+.options-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.options-content h1 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: 600;
+  padding: 12px 24px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 12px;
+  cursor: pointer;
+  min-width: 220px;
+}
+
+.option-item input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  accent-color: var(--golden);
+}
+
+/* CSS Cupcake (inspired by Eva's drawing) */
+.cupcake {
+  margin: 20px auto;
+  position: relative;
+  width: 80px;
+}
+
+.cupcake-frosting {
+  width: 60px;
+  height: 50px;
+  margin: 0 auto;
+  background: white;
+  border: 3px solid #ccc;
+  border-radius: 50% 50% 30% 30%;
+  position: relative;
+}
+
+.cupcake-frosting::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 25px;
+  background: white;
+  border: 3px solid #ccc;
+  border-radius: 50%;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cupcake-base {
+  width: 70px;
+  height: 40px;
+  margin: -4px auto 0;
+  background: #6aa4d4;
+  border-radius: 0 0 20px 20px;
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 380px) {
+  .title-cake { font-size: 48px; }
+  .friends-split { flex-direction: column; }
+  .friends-divider { width: auto; height: 2px; }
+}
+
+@media (min-width: 600px) {
+  #app {
+    max-width: 430px;
+    margin: 0 auto;
+    box-shadow: 0 0 40px rgba(0,0,0,0.3);
+  }
+}
